@@ -31,6 +31,9 @@ function App() {
   const remindedEvents = useRef(new Set());
 
 // Check activities and show reminders 15 minutes beforehand
+const [notificationPermission, setNotificationPermission] = useState(
+  "Notification" in window ? Notification.permission : "unsupported"
+);
 useEffect(() => {
   function checkReminders() {
     const now = new Date();
@@ -59,21 +62,39 @@ useEffect(() => {
       const minutesUntilActivity =
         (activityTime.getTime() - now.getTime()) / 60000;
 
-      if (minutesUntilActivity > 0 && minutesUntilActivity <= 15) {
-        remindedEvents.current.add(reminderKey);
-        setReminder(event);
+      
+if (minutesUntilActivity > 0 && minutesUntilActivity <= 15) {
+  remindedEvents.current.add(reminderKey);
+  setReminder(event);
 
-        // Play a short notification sound
-        const audio = new Audio(
-          "https://actions.google.com/sounds/v1/alarms/beep_short.ogg"
-        );
+  // Show desktop browser notification
+  if (
+    "Notification" in window &&
+    Notification.permission === "granted"
+  ) {
+    const notification = new Notification("⏰ Upcoming Activity!", {
+      body: `${event.title} starts in 15 minutes.\nScheduled time: ${event.hours}`,
+      icon: "/favicon.ico",
+    });
 
-        audio.play().catch((error) => {
-          console.log("Notification sound could not play:", error);
-        });
+    notification.onclick = () => {
+      window.focus();
+      notification.close();
+    };
+  }
 
-        break;
-      }
+  // Play a short notification sound
+  const audio = new Audio(
+    "https://actions.google.com/sounds/v1/alarms/beep_short.ogg"
+  );
+
+  audio.play().catch((error) => {
+    console.log("Notification sound could not play:", error);
+  });
+
+  break;
+}
+
     }
   }
 
@@ -102,7 +123,23 @@ useEffect(() => {
 
     loadTasks();
   }, []);
+//enabled notification on browser other tabs
+  async function enableNotifications() {
+  if (!("Notification" in window)) {
+    alert("Your browser does not support desktop notifications.");
+    return;
+  }
 
+  const permission = await Notification.requestPermission();
+
+  setNotificationPermission(permission);
+
+  if (permission === "granted") {
+    alert("Desktop notifications enabled successfully!");
+  } else {
+    alert("Notification permission was not granted.");
+  }
+}
   return (
     <div className={`page ${theme === "Dark" ? "dark" : ""}`}>
       <main className="dashboard">
@@ -119,6 +156,21 @@ useEffect(() => {
             theme={theme}
             setTheme={setTheme}
           />
+
+{/* Desktop Notification Settings */}
+<div style={{ padding: "10px 20px" }}>
+  {notificationPermission === "granted" ? (
+    <p style={{ color: "green" }}>
+      ✓ Desktop notifications enabled
+    </p>
+  ) : notificationPermission === "unsupported" ? (
+    <p>Your browser does not support desktop notifications.</p>
+  ) : (
+    <button onClick={enableNotifications}>
+      🔔 Enable Desktop Notifications
+    </button>
+  )}
+</div>
 
           {/* Daily Page */}
           {period === "Daily" && (
