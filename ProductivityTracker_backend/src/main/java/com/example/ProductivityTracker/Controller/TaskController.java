@@ -17,8 +17,12 @@ import com.example.ProductivityTracker.Repository.TaskRepository;;
 
 @RestController
 @RequestMapping("/api/tasks")
-@CrossOrigin(origins = { "http://localhost:5173",
-        "https://protectivity-tracker.vercel.app/" })
+@CrossOrigin(origins = {
+        "http://localhost:5173",
+        "https://protectivity-tracker.vercel.app",
+        "https://protectivity-tracker-git-main-jamalveves-projects.vercel.app",
+        "https://protectivity-tracker-kzkdz7w7e-jamalveves-projects.vercel.app"
+})
 public class TaskController {
 
     private final TaskRepository taskRepository;
