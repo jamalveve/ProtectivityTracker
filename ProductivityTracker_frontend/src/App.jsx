@@ -447,7 +447,6 @@ import "./App.css";
 
 import Sidebar from "./components/sidebar";
 import Topbar from "./components/topbar";
-import ThemeSwitch from "./components/ThemeSwitch";
 
 import DailyView from "./components/daily/DailyView";
 import EmptyPeriodView from "./components/common/EmptyPeriodView";
