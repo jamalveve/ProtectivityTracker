@@ -19,8 +19,7 @@ function ScheduleCalendar({ events, selectedDate, setSelectedDate }) {
     };
   });
 
-  const hours = Array.from({ length: 12 }, (_, index) => index + 8);
-
+const hours = Array.from({ length: 24 }, (_, index) => index);
   function formatHour(hour) {
     const suffix = hour < 12 ? "AM" : "PM";
     const displayHour = hour % 12 || 12;

@@ -49,10 +49,12 @@ function DailyView({
     const [hours, minutes] = activityTime.split(":").map(Number);
     const startMinutes = hours * 60 + minutes;
 
-    if (startMinutes < 8 * 60 ) {
-      alert("Activities can only be scheduled between 8:00 AM and 8:00 PM.");
-      return;
-    }
+    //fixed time deactive 24 hours possible
+
+    // if (startMinutes < 8 * 60 ) {
+    //   alert("Activities can only be scheduled between 8:00 AM and 8:00 PM.");
+    //   return;
+    // }
 
     const formattedTime = new Date(2000, 0, 1, hours, minutes)
       .toLocaleTimeString("en-US", {
@@ -156,8 +158,6 @@ function DailyView({
               <label>Start Time</label>
               <input
                 type="time"
-                min="08:00"
-                max="19:59"
                 value={sportForm.activityTime}
                 onChange={(e) =>
                   setSportForm({
@@ -167,7 +167,7 @@ function DailyView({
                 }
                 required
               />
-              <small>Available time: 8:00 AM - 8:00 PM</small>
+             <small>Available time: 12:00 AM - 11:59 PM</small>
             </div>
 
             <div className="form-group">
