@@ -734,3 +734,250 @@ button.day-heading {
     grid-column: auto;
   }
 }
+/* ==============================
+   ADD SPORT FORM
+================================ */
+
+.sport-form-container {
+  width: 100%;
+  margin: 20px 0 25px;
+  animation: slideDown 0.3s ease-in-out;
+}
+
+.sport-form {
+  width: 100%;
+  max-width: 550px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+.sport-form h3 {
+  margin: 0 0 22px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* ==============================
+   FORM GROUPS
+================================ */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-group input {
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #1f2937;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+.form-group input[readonly] {
+  background: #f9fafb;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.form-group small {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* ==============================
+   PRIORITY OPTIONS
+================================ */
+
+.priority-options {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.priority-btn {
+  min-width: 90px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.priority-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Low Priority */
+
+.priority-btn.low {
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+.priority-btn.low.active {
+  background: #dcfce7;
+  border: 1px solid #16a34a;
+}
+
+/* Medium Priority */
+
+.priority-btn.medium {
+  color: #b45309;
+  background: #fffbeb;
+}
+
+.priority-btn.medium.active {
+  background: #fef3c7;
+  border: 1px solid #d97706;
+}
+
+/* High Priority */
+
+.priority-btn.high {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.priority-btn.high.active {
+  background: #fee2e2;
+  border: 1px solid #dc2626;
+}
+
+/* ==============================
+   FORM ACTION BUTTONS
+================================ */
+
+.sport-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.save-sport-btn,
+.cancel-sport-btn {
+  min-width: 120px;
+  height: 42px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Save Button */
+
+.save-sport-btn {
+  color: #ffffff;
+  background: #7c3aed;
+}
+
+.save-sport-btn:hover {
+  background: #6d28d9;
+  transform: translateY(-1px);
+}
+
+/* Cancel Button */
+
+.cancel-sport-btn {
+  color: #374151;
+  background: #f3f4f6;
+}
+
+.cancel-sport-btn:hover {
+  background: #e5e7eb;
+}
+
+/* ==============================
+   ANIMATION
+================================ */
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+  .sport-form-container {
+    margin: 15px 0 20px;
+  }
+
+  .sport-form {
+    max-width: 100%;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sport-form {
+    padding: 16px;
+  }
+
+  .sport-form h3 {
+    font-size: 18px;
+  }
+
+  .priority-options {
+    gap: 8px;
+  }
+
+  .priority-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .sport-form-actions {
+    gap: 8px;
+  }
+
+  .save-sport-btn,
+  .cancel-sport-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 0 10px;
+  }
+}
