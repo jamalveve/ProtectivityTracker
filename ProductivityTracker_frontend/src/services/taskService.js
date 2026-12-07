@@ -1,5 +1,7 @@
 
-const API_URL = "http://localhost:8080/api/tasks";
+// const API_URL = "http://localhost:8080/api/tasks";
+const API_URL = `${import.meta.env.VITE_API_URL}/api/tasks`;
+
 
 // Get all tasks from Spring Boot
 export async function getTasks() {
