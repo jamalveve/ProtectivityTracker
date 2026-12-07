@@ -29,25 +29,60 @@ function App() {
     const [reminder, setReminder] = useState(null);
  // Remember reminders already displayed during this session.
   const remindedEvents = useRef(new Set());
-useEffect(() => {
-  async function loadTasks() {
-    try {
-      const savedTasks = await getTasks();
 
-      setEvents(
-        savedTasks.map((task) => ({
-          ...task,
-          date: task.activityDate,
-        }))
+// Check activities and show reminders 15 minutes beforehand
+useEffect(() => {
+  function checkReminders() {
+    const now = new Date();
+
+    for (const event of events) {
+      if (!event.id || !event.date || event.startMinutes == null) {
+        continue;
+      }
+
+      const reminderKey = String(event.id);
+
+      if (remindedEvents.current.has(reminderKey)) {
+        continue;
+      }
+
+      const [year, month, day] = event.date.split("-").map(Number);
+
+      const activityTime = new Date(
+        year,
+        month - 1,
+        day,
+        Math.floor(event.startMinutes / 60),
+        event.startMinutes % 60
       );
-    } catch (error) {
-      console.error("Error loading tasks:", error);
+
+      const minutesUntilActivity =
+        (activityTime.getTime() - now.getTime()) / 60000;
+
+      if (minutesUntilActivity > 0 && minutesUntilActivity <= 15) {
+        remindedEvents.current.add(reminderKey);
+        setReminder(event);
+
+        // Play a short notification sound
+        const audio = new Audio(
+          "https://actions.google.com/sounds/v1/alarms/beep_short.ogg"
+        );
+
+        audio.play().catch((error) => {
+          console.log("Notification sound could not play:", error);
+        });
+
+        break;
+      }
     }
   }
 
-  loadTasks();
-}, []);
+  checkReminders();
 
+  const interval = setInterval(checkReminders, 10000);
+
+  return () => clearInterval(interval);
+}, [events]);
 
     // Load saved events from MySQL when the app opens
   useEffect(() => {
@@ -113,22 +148,30 @@ useEffect(() => {
 
         </section>
       </main>
-      {/* Activity reminder popup */}
-     {/* Activity reminder popup */}
+    
+
+{/* Activity reminder popup */}
 {reminder && (
   <div className="reminder-overlay">
     <div className="reminder-popup">
       <h2>⏰ Upcoming Activity!</h2>
+
       <h3>{reminder.title}</h3>
+
       <p>Your activity starts in 15 minutes.</p>
+
       <p>Scheduled time: {reminder.hours}</p>
+
       <button onClick={() => setReminder(null)}>
         Dismiss
       </button>
     </div>
   </div>
 )}
-    </div>
+
+</div>
+
+   
   );
 }
 
