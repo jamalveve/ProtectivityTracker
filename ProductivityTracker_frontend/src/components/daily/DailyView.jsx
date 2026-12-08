@@ -1,271 +1,271 @@
 
 
-import { useState } from "react";
+  import { useState } from "react";
 
-import WelcomeSection from "./WelcomeSection";
-import MiniCalendar from "./MiniCalendar";
-import TaskChecklist from "./TaskChecklist";
-import ScheduleCalendar from "./ScheduleCalendar";
+  import WelcomeSection from "./WelcomeSection";
+  import MiniCalendar from "./MiniCalendar";
+  import TaskChecklist from "./TaskChecklist";
+  import ScheduleCalendar from "./ScheduleCalendar";
 
-import { createTask ,deleteTask} from "../../services/taskService";
+  import { createTask ,deleteTask} from "../../services/taskService";
 
-function DailyView({
-  events,
-  setEvents,
-  selectedDate,
-  setSelectedDate,
-  myTasks,
-  setMyTasks,
-  otherTasks,
-  setOtherTasks,
-}) {
-  const [showSportForm, setShowSportForm] = useState(false);
+  function DailyView({
+    events,
+    setEvents,
+    selectedDate,
+    setSelectedDate,
+    myTasks,
+    setMyTasks,
+    otherTasks,
+    setOtherTasks,
+  }) {
+    const [showSportForm, setShowSportForm] = useState(false);
 
-  const [sportForm, setSportForm] = useState({
-    title: "",
-    activityTime: "",
-    priority: "Medium",
-  });
+    const [sportForm, setSportForm] = useState({
+      title: "",
+      activityTime: "",
+      priority: "Medium",
+    });
 
-  async function addSport(e) {
-    e.preventDefault();
+    async function addSport(e) {
+      e.preventDefault();
 
-    const { title, activityTime, priority } = sportForm;
+      const { title, activityTime, priority } = sportForm;
 
-    if (!title.trim() || !activityTime) {
-      alert("Please fill in all fields.");
-      return;
+      if (!title.trim() || !activityTime) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const timeMatch = activityTime.match(
+        /^([01]\d|2[0-3]):([0-5]\d)$/
+      );
+
+      if (!timeMatch) {
+        alert("Enter time in HH:MM format.");
+        return;
+      }
+
+      const [hours, minutes] = activityTime.split(":").map(Number);
+      const startMinutes = hours * 60 + minutes;
+
+      //fixed time deactive 24 hours possible
+
+      if (startMinutes < 8 * 60 || startMinutes >= 23 * 60 ) {
+        alert("Activities can only be scheduled between 8:00 AM and 8:00 PM.");
+        return;
+      }
+
+
+
+      const formattedTime = new Date(2000, 0, 1, hours, minutes)
+        .toLocaleTimeString("en-US", {
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+        });
+
+      const year = selectedDate.getFullYear();
+      const month = String(selectedDate.getMonth() + 1).padStart(2, "0");
+      const day = String(selectedDate.getDate()).padStart(2, "0");
+
+      const dateKey = `${year}-${month}-${day}`;
+
+      try {
+        const savedTask = await createTask({
+          title: title.trim(),
+          activityDate: dateKey,
+          startMinutes,
+          hours: formattedTime,
+          color: "purple",
+          priority,
+        });
+
+        setEvents((previous) => [
+          ...previous,
+          {
+            ...savedTask,
+            date: savedTask.activityDate,
+          },
+        ]);
+
+        setSportForm({
+          title: "",
+          activityTime: "",
+          priority: "Medium",
+        });
+
+        setShowSportForm(false);
+
+        alert("Activity saved successfully!");
+
+      } catch (error) {
+        console.error("Error saving activity:", error);
+        alert("Could not save activity. Please check your backend.");
+      }
     }
 
-    const timeMatch = activityTime.match(
-      /^([01]\d|2[0-3]):([0-5]\d)$/
+    function addTask() {
+      const title = window.prompt("Enter a new task:");
+
+      if (!title?.trim()) return;
+
+      setMyTasks((previous) => [
+        ...previous,
+        { id: Date.now(), title: title.trim(), done: false },
+      ]);
+    }
+
+    async function handleDeleteTask(taskId) {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this activity?"
     );
 
-    if (!timeMatch) {
-      alert("Enter time in HH:MM format.");
-      return;
-    }
-
-    const [hours, minutes] = activityTime.split(":").map(Number);
-    const startMinutes = hours * 60 + minutes;
-
-    //fixed time deactive 24 hours possible
-
-    // if (startMinutes < 8 * 60 ) {
-    //   alert("Activities can only be scheduled between 8:00 AM and 8:00 PM.");
-    //   return;
-    // }
-
-
-
-    const formattedTime = new Date(2000, 0, 1, hours, minutes)
-      .toLocaleTimeString("en-US", {
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true,
-      });
-
-    const year = selectedDate.getFullYear();
-    const month = String(selectedDate.getMonth() + 1).padStart(2, "0");
-    const day = String(selectedDate.getDate()).padStart(2, "0");
-
-    const dateKey = `${year}-${month}-${day}`;
+    if (!confirmed) return;
 
     try {
-      const savedTask = await createTask({
-        title: title.trim(),
-        activityDate: dateKey,
-        startMinutes,
-        hours: formattedTime,
-        color: "purple",
-        priority,
-      });
+      await deleteTask(taskId);
 
-      setEvents((previous) => [
-        ...previous,
-        {
-          ...savedTask,
-          date: savedTask.activityDate,
-        },
-      ]);
+      setEvents((previous) =>
+        previous.filter((event) => event.id !== taskId)
+      );
 
-      setSportForm({
-        title: "",
-        activityTime: "",
-        priority: "Medium",
-      });
-
-      setShowSportForm(false);
-
-      alert("Activity saved successfully!");
-
+      alert("Activity deleted successfully!");
     } catch (error) {
-      console.error("Error saving activity:", error);
-      alert("Could not save activity. Please check your backend.");
+      console.error("Error deleting activity:", error);
+      alert("Could not delete activity. Please try again.");
     }
   }
+    return (
+      <>
+        <WelcomeSection
+          onAddSport={() => setShowSportForm((previous) => !previous)}
+        />
 
-  function addTask() {
-    const title = window.prompt("Enter a new task:");
+        {showSportForm && (
+          <div className="sport-form-container">
+            <form className="sport-form" onSubmit={addSport}>
+              <h3>Add New Activity</h3>
 
-    if (!title?.trim()) return;
-
-    setMyTasks((previous) => [
-      ...previous,
-      { id: Date.now(), title: title.trim(), done: false },
-    ]);
-  }
-
-  async function handleDeleteTask(taskId) {
-  const confirmed = window.confirm(
-    "Are you sure you want to delete this activity?"
-  );
-
-  if (!confirmed) return;
-
-  try {
-    await deleteTask(taskId);
-
-    setEvents((previous) =>
-      previous.filter((event) => event.id !== taskId)
-    );
-
-    alert("Activity deleted successfully!");
-  } catch (error) {
-    console.error("Error deleting activity:", error);
-    alert("Could not delete activity. Please try again.");
-  }
-}
-  return (
-    <>
-      <WelcomeSection
-        onAddSport={() => setShowSportForm((previous) => !previous)}
-      />
-
-      {showSportForm && (
-        <div className="sport-form-container">
-          <form className="sport-form" onSubmit={addSport}>
-            <h3>Add New Activity</h3>
-
-            <div className="form-group">
-              <label>Activity Name</label>
-              <input
-                type="text"
-                placeholder="Enter activity name"
-                value={sportForm.title}
-                onChange={(e) =>
-                  setSportForm({
-                    ...sportForm,
-                    title: e.target.value,
-                  })
-                }
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Activity Date</label>
-              <input
-                type="date"
-                value={`${selectedDate.getFullYear()}-${String(
-                  selectedDate.getMonth() + 1
-                ).padStart(2, "0")}-${String(
-                  selectedDate.getDate()
-                ).padStart(2, "0")}`}
-                readOnly
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Start Time</label>
-              <input
-                type="time"
-                value={sportForm.activityTime}
-                onChange={(e) =>
-                  setSportForm({
-                    ...sportForm,
-                    activityTime: e.target.value,
-                  })
-                }
-                required
-              />
-             <small>Available time: 12:00 AM - 11:59 PM</small>
-            </div>
-
-            <div className="form-group">
-              <label>Priority</label>
-
-              <div className="priority-options">
-                {["Low", "Medium", "High"].map((priority) => (
-                  <button
-                    key={priority}
-                    type="button"
-                    className={`priority-btn ${priority.toLowerCase()} ${
-                      sportForm.priority === priority ? "active" : ""
-                    }`}
-                    onClick={() =>
-                      setSportForm({
-                        ...sportForm,
-                        priority,
-                      })
-                    }
-                  >
-                    {priority}
-                  </button>
-                ))}
+              <div className="form-group">
+                <label>Activity Name</label>
+                <input
+                  type="text"
+                  placeholder="Enter activity name"
+                  value={sportForm.title}
+                  onChange={(e) =>
+                    setSportForm({
+                      ...sportForm,
+                      title: e.target.value,
+                    })
+                  }
+                  required
+                />
               </div>
-            </div>
 
-            <div className="sport-form-actions">
-              <button type="submit" className="save-sport-btn">
-                Save Activity
-              </button>
+              <div className="form-group">
+                <label>Activity Date</label>
+                <input
+                  type="date"
+                  value={`${selectedDate.getFullYear()}-${String(
+                    selectedDate.getMonth() + 1
+                  ).padStart(2, "0")}-${String(
+                    selectedDate.getDate()
+                  ).padStart(2, "0")}`}
+                  readOnly
+                />
+              </div>
 
-              <button
-                type="button"
-                className="cancel-sport-btn"
-                onClick={() => setShowSportForm(false)}
-              >
-                Cancel
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
+              <div className="form-group">
+                <label>Start Time</label>
+                <input
+                  type="time"
+                  value={sportForm.activityTime}
+                  onChange={(e) =>
+                    setSportForm({
+                      ...sportForm,
+                      activityTime: e.target.value,
+                    })
+                  }
+                  required
+                />
+              <small>Available time: 12:00 AM - 11:59 PM</small>
+              </div>
 
-      <div className="content-grid">
-        <aside className="left-panel">
-          <MiniCalendar
+              <div className="form-group">
+                <label>Priority</label>
+
+                <div className="priority-options">
+                  {["Low", "Medium", "High"].map((priority) => (
+                    <button
+                      key={priority}
+                      type="button"
+                      className={`priority-btn ${priority.toLowerCase()} ${
+                        sportForm.priority === priority ? "active" : ""
+                      }`}
+                      onClick={() =>
+                        setSportForm({
+                          ...sportForm,
+                          priority,
+                        })
+                      }
+                    >
+                      {priority}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="sport-form-actions">
+                <button type="submit" className="save-sport-btn">
+                  Save Activity
+                </button>
+
+                <button
+                  type="button"
+                  className="cancel-sport-btn"
+                  onClick={() => setShowSportForm(false)}
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
+
+        <div className="content-grid">
+          <aside className="left-panel">
+            <MiniCalendar
+              selectedDate={selectedDate}
+              setSelectedDate={setSelectedDate}
+            />
+
+            <TaskChecklist
+              title="My Calendar"
+              tasks={myTasks}
+              setTasks={setMyTasks}
+            />
+
+            <TaskChecklist
+              title="Other Calendar"
+              tasks={otherTasks}
+              setTasks={setOtherTasks}
+              showAddButton
+              onAddTask={addTask}
+            />
+          </aside>
+
+          <ScheduleCalendar
+            events={events}
+            setEvents={setEvents}
             selectedDate={selectedDate}
             setSelectedDate={setSelectedDate}
+            onDeleteTask={handleDeleteTask}
+
           />
+        </div>
+      </>
+    );
+  }
 
-          <TaskChecklist
-            title="My Calendar"
-            tasks={myTasks}
-            setTasks={setMyTasks}
-          />
-
-          <TaskChecklist
-            title="Other Calendar"
-            tasks={otherTasks}
-            setTasks={setOtherTasks}
-            showAddButton
-            onAddTask={addTask}
-          />
-        </aside>
-
-        <ScheduleCalendar
-          events={events}
-          setEvents={setEvents}
-          selectedDate={selectedDate}
-          setSelectedDate={setSelectedDate}
-          onDeleteTask={handleDeleteTask}
-
-        />
-      </div>
-    </>
-  );
-}
-
-export default DailyView;
+  export default DailyView;
