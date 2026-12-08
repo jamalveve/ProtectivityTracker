@@ -1083,3 +1083,220 @@ button.day-heading {
   background: #dcfce7;
   color: #15803d;
 }
+/* Sheets fnctionality */
+
+.sheets-container {
+  width: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.sheets-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.sheets-header h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+
+.sheets-header p {
+  color: #888;
+  margin: 0;
+  font-size: 14px;
+}
+
+.add-sheet-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.add-sheet-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Form */
+
+.sheet-form {
+  background: white;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  max-width: 500px;
+  box-sizing: border-box;
+}
+
+.sheet-form h3 {
+  margin-top: 0;
+}
+
+.sheet-form label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sheet-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+}
+
+.sheet-form input:focus {
+  border-color: #2563eb;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.form-actions button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.form-actions button:first-child {
+  background: #2563eb;
+  color: white;
+}
+
+.form-actions button:last-child {
+  background: #e5e7eb;
+  color: #333;
+}
+
+/* Sheet list */
+
+.sheets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sheet-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 17px;
+  transition: box-shadow 0.2s;
+}
+
+.sheet-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.sheet-icon {
+  font-size: 30px;
+  color: #16a34a;
+}
+
+.sheet-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sheet-info h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.sheet-info p {
+  margin: 5px 0 0;
+  color: #888;
+  font-size: 13px;
+}
+
+/* Action buttons */
+
+.sheet-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-actions button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.view-sheet {
+  background: #2563eb;
+  color: white;
+}
+
+.edit-sheet {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.delete-sheet {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Empty state */
+
+.empty-sheets {
+  text-align: center;
+  padding: 60px 20px;
+  border: 1px dashed #d1d5db;
+  border-radius: 12px;
+  color: #888;
+}
+
+.empty-icon {
+  font-size: 45px;
+  color: #16a34a;
+  margin-bottom: 10px;
+}
+
+.empty-sheets h3 {
+  color: #333;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .sheets-container {
+    padding: 15px;
+  }
+
+  .sheets-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sheet-card {
+    flex-wrap: wrap;
+  }
+
+  .sheet-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

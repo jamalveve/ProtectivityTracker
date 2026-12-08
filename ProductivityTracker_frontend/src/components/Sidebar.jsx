@@ -1,18 +1,36 @@
 
-function Sidebar() {
+function Sidebar({ activePage, setActivePage }) {
+  const menuItems = [
+    { name: "Home", icon: "⌂" },
+    { name: "Dashboard", icon: "▣" },
+    { name: "Calendar", icon: "▦" },
+    { name: "Sheets", icon: "▤" },
+    { name: "Messages", icon: "✉" },
+    { name: "Settings", icon: "⚙" },
+  ];
+
   return (
     <aside className="sidebar">
       <div className="brand-symbol">◉</div>
 
       <nav className="side-nav">
-        <button title="Home">⌂</button>
-        <button title="Dashboard">▣</button>
-        <button className="active" title="Calendar">▦</button>
-        <button title="Messages">▤</button>
-        <button title="Settings">⚙</button>
+        {menuItems.map((item) => (
+          <button
+            key={item.name}
+            title={item.name}
+            className={
+              activePage === item.name ? "active" : ""
+            }
+            onClick={() => setActivePage(item.name)}
+          >
+            {item.icon}
+          </button>
+        ))}
       </nav>
 
-      <button className="logout" title="Logout">⇥</button>
+      <button className="logout" title="Logout">
+        ⇥
+      </button>
     </aside>
   );
 }
