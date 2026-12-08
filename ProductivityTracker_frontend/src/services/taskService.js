@@ -41,3 +41,21 @@ export async function deleteTask(id) {
     throw new Error("Failed to delete task");
   }
 }
+
+
+// Update task completion status in the backend
+export async function updateTaskCompletion(id, done) {
+  const response = await fetch(`${API_URL}/${id}/completion`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ done }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to update task completion");
+  }
+
+  return response.json();
+}

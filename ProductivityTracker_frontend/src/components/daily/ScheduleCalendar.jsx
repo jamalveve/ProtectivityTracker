@@ -113,6 +113,7 @@
 
 
 import { useState } from "react";
+import { updateTaskCompletion } from "../../services/taskService";
 
 function ScheduleCalendar({
   events,
@@ -169,10 +170,15 @@ function ScheduleCalendar({
     });
   }
 
-  function toggleCompleted() {
-    const taskId = contextMenu.eventId;
-    const newDoneStatus = !contextMenu.done;
+  async function toggleCompleted() {
+  const taskId = contextMenu.eventId;
+  const newDoneStatus = !contextMenu.done;
 
+  try {
+    // Save completion status to the backend first
+    await updateTaskCompletion(taskId, newDoneStatus);
+
+    // Update the screen after the backend succeeds
     setEvents((previousEvents) =>
       previousEvents.map((event) =>
         event.id === taskId
@@ -182,7 +188,11 @@ function ScheduleCalendar({
     );
 
     setContextMenu(null);
+  } catch (error) {
+    console.error("Error updating completion:", error);
+    alert("Could not update completion status. Please try again.");
   }
+}
 
   return (
     <section
@@ -255,7 +265,34 @@ function ScheduleCalendar({
                           {event.title}
                         </strong>
 
-                        <small>{event.hours}</small>
+                       {event.priority && (
+  <span
+    style={{
+      display: "inline-block",
+      padding: "2px 7px",
+      marginTop: "4px",
+      borderRadius: "10px",
+      fontSize: "11px",
+      fontWeight: "bold",
+      backgroundColor:
+        event.priority.toLowerCase() === "high"
+          ? "#ffe0e0"
+          : event.priority.toLowerCase() === "medium"
+          ? "#fff0cc"
+          : "#dcfce7",
+      color:
+        event.priority.toLowerCase() === "high"
+          ? "#dc2626"
+          : event.priority.toLowerCase() === "medium"
+          ? "#b7791f"
+          : "#15803d",
+    }}
+  >
+    {event.priority.toUpperCase()}
+  </span>
+)}
+
+<small>{event.hours}</small>
 
                         <button
                           className="delete-event-btn"

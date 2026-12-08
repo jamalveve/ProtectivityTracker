@@ -2,15 +2,19 @@
 package com.example.ProductivityTracker.Controller;
 
 import java.util.List;
+import java.util.Map;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.example.ProductivityTracker.Entity.Task;
 import com.example.ProductivityTracker.Repository.TaskRepository;;
@@ -47,5 +51,27 @@ public class TaskController {
     @DeleteMapping("/{id}")
     public void deleteTask(@PathVariable Long id) {
         taskRepository.deleteById(id);
+    }
+
+    // Update task completion status
+    @PatchMapping("/{id}/completion")
+    public Task updateTaskCompletion(
+            @PathVariable Long id,
+            @RequestBody Map<String, Boolean> request) {
+
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Task not found"));
+
+        Boolean done = request.get("done");
+
+        if (done == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Completion status is required");
+        }
+
+        task.setDone(done);
+
+        return taskRepository.save(task);
     }
 }

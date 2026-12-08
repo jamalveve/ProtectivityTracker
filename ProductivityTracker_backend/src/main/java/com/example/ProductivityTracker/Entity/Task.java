@@ -1,7 +1,13 @@
+
 package com.example.ProductivityTracker.Entity;
 
-import jakarta.persistence.*;
 import java.time.LocalDate;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "tasks")
@@ -20,6 +26,10 @@ public class Task {
     private String hours;
 
     private String color;
+
+    private String priority;
+
+    private Boolean done = false;
 
     public Task() {
     }
@@ -70,5 +80,21 @@ public class Task {
 
     public void setColor(String color) {
         this.color = color;
+    }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
+    }
+
+    public Boolean getDone() {
+        return done;
+    }
+
+    public void setDone(Boolean done) {
+        this.done = done;
     }
 }
