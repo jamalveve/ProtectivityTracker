@@ -25,7 +25,14 @@ import com.example.ProductivityTracker.Repository.TaskRepository;;
         "http://localhost:5173",
         "https://protectivity-tracker.vercel.app",
         "https://protectivity-tracker-git-main-jamalveves-projects.vercel.app",
-        "https://protectivity-tracker-kzkdz7w7e-jamalveves-projects.vercel.app"
+        "https://protectivity-tracker-kzkdz7w7e-jamalveves-projects.vercel.app",
+        "https://protectivity-tracker-4as2uy9g0-jamalveves-projects.vercel.app"
+}, allowedHeaders = "*", methods = {
+        org.springframework.web.bind.annotation.RequestMethod.GET,
+        org.springframework.web.bind.annotation.RequestMethod.POST,
+        org.springframework.web.bind.annotation.RequestMethod.DELETE,
+        org.springframework.web.bind.annotation.RequestMethod.PATCH,
+        org.springframework.web.bind.annotation.RequestMethod.OPTIONS
 })
 public class TaskController {
 
