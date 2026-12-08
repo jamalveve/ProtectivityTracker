@@ -3,6 +3,40 @@
    GLOBAL PAGE
 ========================= */
 
+/* =========================
+   DOCUMENTS DARK THEME
+========================= */
+
+.dark .documents-page {
+  color: #eeeaf8;
+}
+
+.dark .documents-header p {
+  color: #aaa3bb;
+}
+
+.dark .document-card,
+.dark .document-editor {
+  background: #292537;
+  border-color: #393449;
+  color: #eeeaf8;
+}
+
+.dark .document-editor input,
+.dark .document-editor textarea {
+  background: #211e2d;
+  border-color: #494357;
+  color: #eeeaf8;
+}
+
+.dark .document-card small {
+  color: #aaa3bb;
+}
+
+.dark .document-error {
+  color: #ff8585;
+}
+
 .page {
   min-height: 100vh;
   width: 100%;
@@ -63,7 +97,26 @@
   gap: 22px;
 }
 
+.side-nav a.sidebar-link {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #a7a2b7;
+  font-size: 23px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.side-nav a.sidebar-link:hover {
+  background: #eee9ff;
+  color: #8066d9;
+}
 .side-nav button,
+.side-nav a.sidebar-link,
 .logout {
   border: none;
   background: transparent;
@@ -1299,4 +1352,90 @@ button.day-heading {
     width: 100%;
     justify-content: flex-end;
   }
+}
+/* //document style */
+
+.documents-page {
+  padding: 25px;
+  width: 100%;
+}
+
+.documents-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.document-actions,
+.document-card-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.documents-page button,
+.upload-document-btn {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #635bdb;
+  color: white;
+}
+
+.upload-document-btn {
+  display: inline-flex;
+  align-items: center;
+}
+
+.document-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.document-editor input,
+.document-editor textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.document-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 18px;
+  margin-bottom: 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+}
+
+.document-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.document-info h3 {
+  margin: 0 0 5px;
+}
+
+.document-icon {
+  font-size: 28px;
+}
+
+.document-error {
+  color: #d33;
 }

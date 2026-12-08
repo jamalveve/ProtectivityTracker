@@ -5,7 +5,8 @@ function Sidebar({ activePage, setActivePage }) {
     { name: "Dashboard", icon: "▣" },
     { name: "Calendar", icon: "▦" },
     { name: "Sheets", icon: "▤" },
-    { name: "Messages", icon: "✉" },
+    { name: "Messages", icon: "✉" ,link: "https://mail.google.com/mail/u/5/#inbox"},
+  { name: "Documents", icon: "📄" },  
     { name: "Settings", icon: "⚙" },
   ];
 

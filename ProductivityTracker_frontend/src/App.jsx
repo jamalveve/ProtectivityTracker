@@ -257,6 +257,7 @@ import Sheets from "./components/Sheets";
 
 import DailyView from "./components/daily/DailyView";
 import EmptyPeriodView from "./components/common/EmptyPeriodView";
+import Documents from "./components/Documents";
 
 import { getTasks } from "./services/taskService";
 
@@ -510,6 +511,8 @@ function App() {
           {activePage === "Settings" && (
             <h2>Settings</h2>
           )}
+
+          {activePage === "Documents" && <Documents />}
 
         </section>
       </main>
