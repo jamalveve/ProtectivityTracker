@@ -1057,3 +1057,29 @@ button.day-heading {
   position: relative;
   padding-right: 24px;
 }
+/* Priority Highligh */
+
+
+.priority-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  margin-top: 4px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.priority-badge.high {
+  background: #ffe0e0;
+  color: #dc2626;
+}
+
+.priority-badge.medium {
+  background: #fff0cc;
+  color: #b7791f;
+}
+
+.priority-badge.low {
+  background: #dcfce7;
+  color: #15803d;
+}
