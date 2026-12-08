@@ -52,7 +52,7 @@
       //fixed time deactive 24 hours possible
 
       if (startMinutes < 8 * 60 || startMinutes >= 23 * 60 ) {
-        alert("Activities can only be scheduled between 8:00 AM and 8:00 PM.");
+        alert("Activities can only be scheduled between 8:00 AM and 11:00 PM.");
         return;
       }
 
@@ -180,6 +180,8 @@
                 <label>Start Time</label>
                 <input
                   type="time"
+                  min="08:00"
+                  max="22:59"
                   value={sportForm.activityTime}
                   onChange={(e) =>
                     setSportForm({
@@ -189,8 +191,7 @@
                   }
                   required
                 />
-              <small>Available time: 12:00 AM - 11:59 PM</small>
-              </div>
+              <small>Available time: 8:00 AM - 11:00 PM</small>    </div>
 
               <div className="form-group">
                 <label>Priority</label>

@@ -143,7 +143,10 @@ function ScheduleCalendar({
     };
   });
 
-  const hours = Array.from({ length: 24 }, (_, index) => index);
+  const hours = Array.from(
+  { length: 16 },
+  (_, index) => index + 8
+);
 
   function formatHour(hour) {
     const suffix = hour < 12 ? "AM" : "PM";
