@@ -7,7 +7,7 @@ import MiniCalendar from "./MiniCalendar";
 import TaskChecklist from "./TaskChecklist";
 import ScheduleCalendar from "./ScheduleCalendar";
 
-import { createTask } from "../../services/taskService";
+import { createTask ,deleteTask} from "../../services/taskService";
 
 function DailyView({
   events,
@@ -55,6 +55,8 @@ function DailyView({
     //   alert("Activities can only be scheduled between 8:00 AM and 8:00 PM.");
     //   return;
     // }
+
+
 
     const formattedTime = new Date(2000, 0, 1, hours, minutes)
       .toLocaleTimeString("en-US", {
@@ -114,6 +116,26 @@ function DailyView({
     ]);
   }
 
+  async function handleDeleteTask(taskId) {
+  const confirmed = window.confirm(
+    "Are you sure you want to delete this activity?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    await deleteTask(taskId);
+
+    setEvents((previous) =>
+      previous.filter((event) => event.id !== taskId)
+    );
+
+    alert("Activity deleted successfully!");
+  } catch (error) {
+    console.error("Error deleting activity:", error);
+    alert("Could not delete activity. Please try again.");
+  }
+}
   return (
     <>
       <WelcomeSection
@@ -237,6 +259,8 @@ function DailyView({
           events={events}
           selectedDate={selectedDate}
           setSelectedDate={setSelectedDate}
+          onDeleteTask={handleDeleteTask}
+
         />
       </div>
     </>

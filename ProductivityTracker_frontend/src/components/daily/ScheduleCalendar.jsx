@@ -1,5 +1,5 @@
 
-function ScheduleCalendar({ events, selectedDate, setSelectedDate }) {
+function ScheduleCalendar({ events, selectedDate, setSelectedDate,onDeleteTask }) {
   // Find Monday of the selected date's week
   const monday = new Date(selectedDate);
   const dayOfWeek = monday.getDay();
@@ -90,6 +90,13 @@ Math.floor(event.startMinutes / 60) === hour
                       >
                         <strong>{event.title}</strong>
                         <small>{event.hours}</small>
+                        <button
+    className="delete-event-btn"
+    onClick={() => onDeleteTask(event.id)}
+    title="Delete activity"
+  >
+    🗑
+  </button>
                       </div>
                     ))}
                 </div>

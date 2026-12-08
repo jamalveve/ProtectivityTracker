@@ -1035,3 +1035,25 @@ button.day-heading {
 .reminder-popup button:hover {
   background: #6d28d9;
 }
+
+.delete-event-btn {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 3px;
+  opacity: 0.7;
+}
+
+.delete-event-btn:hover {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.event-card {
+  position: relative;
+  padding-right: 24px;
+}
