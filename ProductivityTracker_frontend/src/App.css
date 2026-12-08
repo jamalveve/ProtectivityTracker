@@ -134,6 +134,33 @@
   color: #8066d9;
 }
 
+.side-nav a.sidebar-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 13px;
+  background: transparent;
+  color: #a7a2b7;
+  font-size: 23px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.side-nav a.sidebar-link:hover {
+  background: #eee9ff;
+  color: #8066d9;
+}
+
+.dark .side-nav a.sidebar-link {
+  color: #aaa3bb;
+}
+
+.dark .side-nav a.sidebar-link:hover {
+  background: #39304f;
+  color: #b9a4ff;
+}
 .logout {
   margin-top: auto;
 }
