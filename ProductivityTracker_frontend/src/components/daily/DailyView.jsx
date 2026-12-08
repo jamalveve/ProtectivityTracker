@@ -257,6 +257,7 @@ function DailyView({
 
         <ScheduleCalendar
           events={events}
+          setEvents={setEvents}
           selectedDate={selectedDate}
           setSelectedDate={setSelectedDate}
           onDeleteTask={handleDeleteTask}
